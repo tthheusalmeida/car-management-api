@@ -8,6 +8,8 @@
   "description": "API for car usage control",
   "scripts": {
     "dev": "nodemon ./src/index.ts",
+    "lint:check": "prettier --check .",
+    "lint:fix": "prettier --write .",
     "test": "jest"
   },
   "devDependencies": {
@@ -19,6 +21,7 @@
   },
   "dependencies": {
     "dotenv": "^17.2.1",
-    "express": "5.1.0"
+    "express": "5.1.0",
+    "prettier": "^3.6.2"
   }
 }
