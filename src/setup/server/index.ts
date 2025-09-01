@@ -1,13 +1,14 @@
 import express, { Express } from "express";
 import { expressConfig } from "../../config/express";
-import router from "../../router";
+import carsRoutes from "../../routes/cars.route";
 
 class Server {
   private app: Express = express();
 
   constructor() {
     this.app.use(express.json());
-    this.app.use(router);
+
+    this.app.use("/api/v1/cars", carsRoutes);
   }
 
   start() {
@@ -20,7 +21,9 @@ class Server {
 
   private initServer() {
     this.app.listen(expressConfig.port, () => {
-      console.log(`Server is running... [PORT:${expressConfig.port}]`);
+      console.log(
+        `Server is running on: ${expressConfig.baseURL}:${expressConfig.port}/api/v1`,
+      );
     });
 
     this.app;
