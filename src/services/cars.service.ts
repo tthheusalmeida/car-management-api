@@ -1,4 +1,3 @@
-import { futimesSync } from "fs";
 import { Car } from "../models/car.model";
 import { randomUUID } from "crypto";
 

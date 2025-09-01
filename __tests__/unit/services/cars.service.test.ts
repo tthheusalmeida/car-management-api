@@ -1,5 +1,4 @@
 import CarsService from "../../../src/services/cars.service";
-import { Car } from "../../../src/models/car.model";
 
 describe("CarsService", () => {
   let service = new CarsService();
