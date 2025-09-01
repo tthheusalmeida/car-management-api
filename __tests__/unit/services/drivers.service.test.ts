@@ -21,7 +21,7 @@ describe("DriversService", () => {
     expect(() => service.create(payload)).toThrow("Missing key: name");
   });
 
-  it("When add drivers, should list all drivers", () => {
+  it("When there is a drivers, should list all drivers", () => {
     const driver1 = service.create({ name: "N1" });
     const driver2 = service.create({ name: "N2" });
 
@@ -34,6 +34,16 @@ describe("DriversService", () => {
     const drivers = service.list();
     expect(drivers.length).toBe(0);
     expect(drivers).toEqual(expect.arrayContaining([]));
+  });
+
+  it("When there is a drivers, should list drivers by name", () => {
+    const driver1 = service.create({ name: "N1" });
+    const driver2 = service.create({ name: "N2" });
+    const driver3 = service.create({ name: "N2" });
+
+    const drivers = service.list({ name: "N2" });
+    expect(drivers.length).toBe(2);
+    expect(drivers).toEqual(expect.arrayContaining([driver2, driver3]));
   });
 
   it("When pass id for 'getById' method, should get a driver by id", () => {

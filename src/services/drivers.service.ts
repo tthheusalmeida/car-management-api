@@ -8,6 +8,20 @@ class DriversService extends BaseService<Driver> {
     }
     return super.create(payload);
   }
+
+  list(filter?: Partial<Driver>): Driver[] {
+    const allDrivers = super.list();
+
+    if (!filter) {
+      return allDrivers;
+    }
+
+    return allDrivers.filter((driver) =>
+      Object.entries(filter).every(
+        ([key, value]) => driver[key as keyof Driver] === value,
+      ),
+    );
+  }
 }
 
 export default DriversService;

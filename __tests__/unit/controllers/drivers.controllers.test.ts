@@ -64,6 +64,24 @@ describe("DriversController", () => {
     );
   });
 
+  it("When call 'list' method with name, should return all drivers with that name", () => {
+    const req: any = { query: { name: "N1" } };
+
+    DriversController.list(req, res, mockNext);
+
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "OK",
+        data: expect.arrayContaining([expect.objectContaining({ name: "N1" })]),
+        meta: expect.objectContaining({ total: expect.any(Number) }),
+      }),
+    );
+
+    const data = res.json.mock.calls[0][0].data;
+    expect(data.every((d: any) => d.name === "N1")).toBe(true);
+  });
+
   it("When call 'getById' method, should return driver when exists", () => {
     const driverId = Array.from(new Map(DRIVERS).keys())[0];
     const req: any = { params: { id: driverId } };
