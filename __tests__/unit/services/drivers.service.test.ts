@@ -15,10 +15,10 @@ describe("DriversService", () => {
     expect(driver.name).toBe("N1");
   });
 
-  it("When pass empty object, should throw a error with message: 'Missing keys: name'", () => {
+  it("When pass empty object, should throw a error with message: 'Missing key: name'", () => {
     const payload = {} as any;
 
-    expect(() => service.create(payload)).toThrow("Missing keys: name");
+    expect(() => service.create(payload)).toThrow("Missing key: name");
   });
 
   it("When add drivers, should list all drivers", () => {

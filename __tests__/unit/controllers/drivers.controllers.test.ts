@@ -46,7 +46,7 @@ describe("DriversController", () => {
     expect(mockNext).toHaveBeenCalled();
     const err = mockNext.mock.calls[0][0];
     expect(err).toBeInstanceOf(Error);
-    expect(err.message).toMatch("Missing keys: name");
+    expect(err.message).toMatch("Missing key: name");
   });
 
   it("When call 'list' method, should return all drivers", () => {
