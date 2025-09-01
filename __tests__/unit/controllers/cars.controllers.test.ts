@@ -90,7 +90,7 @@ describe("CarsController", () => {
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({
         status: "Not Found",
-        message: "Car not found",
+        message: "car not found",
       }),
     );
   });
@@ -114,7 +114,7 @@ describe("CarsController", () => {
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({
         status: "Not Found",
-        message: "Car not found",
+        message: "car not found",
       }),
     );
   });

@@ -88,7 +88,7 @@ describe("DriversController", () => {
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({
         status: "Not Found",
-        message: "Driver not found",
+        message: "driver not found",
       }),
     );
   });
@@ -112,7 +112,7 @@ describe("DriversController", () => {
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({
         status: "Not Found",
-        message: "Driver not found",
+        message: "driver not found",
       }),
     );
   });
