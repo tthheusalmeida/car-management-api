@@ -2,6 +2,7 @@ import express, { Express } from "express";
 import { expressConfig } from "../../config/express";
 import carsRoutes from "../../routes/cars.route";
 import driversRoutes from "../../routes/drivers.route";
+import usagesRoutes from "../../routes/usages.route";
 
 class Server {
   private app: Express = express();
@@ -11,6 +12,7 @@ class Server {
 
     this.app.use("/api/v1/cars", carsRoutes);
     this.app.use("/api/v1/drivers", driversRoutes);
+    this.app.use("/api/v1/usages", usagesRoutes);
   }
 
   start() {

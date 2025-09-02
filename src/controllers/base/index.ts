@@ -17,6 +17,7 @@ export class BaseController<T extends { id: string }>
   create = (req: Request, res: Response, next: NextFunction): void => {
     try {
       const newEntity = this.service.create(req.body);
+
       res
         .status(201)
         .location(`/${this.resource}/${(newEntity as any).id}`)

@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from "express";
-import { STATUS_CODES } from "http";
 import DriversService from "../services/drivers.service";
 import { BaseController } from "./base";
 import { DRIVERS } from "../mock/drivers";
+import { STATUS_CODES } from "http";
 
 const driversService = new DriversService(new Map(DRIVERS));
 
@@ -18,9 +18,8 @@ class DriversController extends BaseController<any> {
       const entities = name
         ? allDrivers.filter((d) => d.name === name)
         : allDrivers;
-
       res.status(200).json({
-        status: "OK",
+        status: STATUS_CODES[200],
         data: entities,
         meta: { total: entities.length },
       });

@@ -3,6 +3,7 @@ import CarsService from "../services/cars.service";
 import { BaseController } from "./base";
 import { Car } from "../models/car.model";
 import { CARS } from "../mock/cars";
+import { STATUS_CODES } from "http";
 
 const carsService = new CarsService(new Map(CARS));
 
@@ -24,7 +25,7 @@ class CarsController extends BaseController<Car> {
       const statusCode = 200;
 
       res.status(statusCode).json({
-        status: "OK",
+        status: STATUS_CODES[200],
         data: cars,
         meta: { total: cars.length },
       });
